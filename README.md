@@ -43,3 +43,40 @@ npm run ci
 ```bash
 npm run build
 ```
+
+## Generated backend API client
+
+Generated APIs follow the shared project structure:
+
+- `src/types/api/services/`: named services grouped by backend controller.
+- `src/types/api/models/`: individual request and response models.
+- `src/types/api/core/`: generated HTTP transport and errors.
+- `src/lib/api/`: handwritten URL and NextAuth configuration.
+
+```ts
+import { campusApi } from "@/lib/api"
+
+const track = await campusApi.careerTrackCatalog.detail({
+  slug: "cybersecurity",
+})
+```
+
+For server requests, create a separate client with the current request's session:
+
+```ts
+import { createCampusClient } from "@/lib/api"
+
+const api = createCampusClient({ getToken: () => session?.accessToken })
+const track = await api.careerTrackCatalog.detail({ slug: "cybersecurity" })
+```
+
+Set `NEXT_PUBLIC_CAMPUS_API_URL` to the backend origin. The existing
+`NEXT_PUBLIC_BASEPATH` value is also supported. Generated methods throw `ApiError`
+for unsuccessful responses. Services are instance-based to keep server users' tokens
+separate; the service/model/core folders use the same generator as chrisema and
+horace-campusb.
+
+Run `npm run generate-api` to regenerate from the saved OpenAPI contract. To refresh
+from a running backend, use
+`OPENAPI_INPUT=http://localhost:5071/v3/api-docs npm run generate-api`.
+Generated files must not be edited by hand.
