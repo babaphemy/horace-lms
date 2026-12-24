@@ -4,3 +4,6 @@ coverage
 .next
 node_modules
 labs.horace
+
+src/types/api
+openapi/campus.json

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- This CommonJS runner transpiles TypeScript and loads its CommonJS dependencies. */
 const assert = require("node:assert/strict")
 const fs = require("node:fs")
 const path = require("node:path")
@@ -8,8 +9,8 @@ const cache = new Map()
 // Load the pure TypeScript utilities without adding a test runner dependency.
 function load(filename) {
   if (cache.has(filename)) return cache.get(filename).exports
-  const module = { exports: {} }
-  cache.set(filename, module)
+  const loadedModule = { exports: {} }
+  cache.set(filename, loadedModule)
   const code = ts.transpileModule(fs.readFileSync(filename, "utf8"), {
     compilerOptions: {
       module: ts.ModuleKind.CommonJS,
@@ -29,10 +30,10 @@ function load(filename) {
   }
   new Function("require", "module", "exports", code)(
     localRequire,
-    module,
-    module.exports
+    loadedModule,
+    loadedModule.exports
   )
-  return module.exports
+  return loadedModule.exports
 }
 
 const progressEvents = new EventTarget()
@@ -75,8 +76,8 @@ assert.equal(
   6,
   "Unmounted or switched-user subscriptions must be removed"
 )
-console.log(
-  "Passed: readiness refresh events, learner isolation and subscription cleanup."
+process.stdout.write(
+  "Passed: readiness refresh events, learner isolation and subscription cleanup.\n"
 )
 
 const { skillTracks } = load(path.join(root, "data/skillTracks.ts"))
@@ -258,11 +259,11 @@ assert.equal(
   getCheckpointStatus(automatic, "", { hash: { rule: "match", passed: true } }),
   "passed"
 )
-console.log(
-  "Passed: checkpoint evidence, artifact URLs and automatic-check isolation."
+process.stdout.write(
+  "Passed: checkpoint evidence, artifact URLs and automatic-check isolation.\n"
 )
-console.log(
-  "Passed: four-track lab coverage, certificate eligibility, WAT dates and booking cutoff regressions."
+process.stdout.write(
+  "Passed: four-track lab coverage, certificate eligibility, WAT dates and booking cutoff regressions.\n"
 )
 
 const { mapSupportPlan } = load(path.join(root, "utils/supportPlan.ts"))
@@ -371,8 +372,8 @@ assert.equal(
     .rows[0].overloaded,
   true
 )
-console.log(
-  "Passed: weekly mentor totals, WAT boundaries, unassigned reviews and strict queue thresholds."
+process.stdout.write(
+  "Passed: weekly mentor totals, WAT boundaries, unassigned reviews and strict queue thresholds.\n"
 )
 
 async function bookingRegressions() {
@@ -538,11 +539,11 @@ async function bookingRegressions() {
     )
   }
   await assert.rejects(m.changeBooking(first.id, { type: "complete" }))
-  console.log(
-    "Passed: rolling availability, booking conflicts, fresh-state mutations, cutoff enforcement, meeting links and pricing flags."
+  process.stdout.write(
+    "Passed: rolling availability, booking conflicts, fresh-state mutations, cutoff enforcement, meeting links and pricing flags.\n"
   )
 }
 bookingRegressions().catch((error) => {
-  console.error(error)
+  process.stderr.write(`${error?.stack || error}\n`)
   process.exitCode = 1
 })
