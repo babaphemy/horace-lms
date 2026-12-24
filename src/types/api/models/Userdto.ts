@@ -20,6 +20,7 @@ export type Userdto = {
   updatedOn?: string;
   modifiedOn?: string;
   createdOn?: string;
+  lastLogin?: string;
   token?: string;
   dp?: string;
   status?: boolean;

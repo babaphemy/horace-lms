@@ -101,6 +101,8 @@ export type Invoice = {
   totalTaxAmounts?: Array<TaxAmount>;
   transferData?: TransferData;
   webhooksDeliveredAt?: number;
+  defaultSourceObject?: PaymentSource;
+  testClockObject?: TestClock;
   customerObject?: Customer;
   onBehalfOfObject?: Account;
   chargeObject?: Charge;
@@ -110,8 +112,6 @@ export type Invoice = {
   subscriptionObject?: Subscription;
   accountTaxIdObjects?: Array<TaxId>;
   discountObjects?: Array<Discount>;
-  defaultSourceObject?: PaymentSource;
-  testClockObject?: TestClock;
   lastResponse?: StripeResponse;
   rawJsonObject?: JsonObject;
 };

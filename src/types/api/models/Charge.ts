@@ -79,9 +79,11 @@ export type Charge = {
   transferGroup?: string;
   applicationObject?: Application;
   customerObject?: Customer;
-  onBehalfOfObject?: Account;
   invoiceObject?: Invoice;
+  onBehalfOfObject?: Account;
   reviewObject?: Review;
+  paymentIntentObject?: PaymentIntent;
+  destinationObject?: Account;
   applicationFeeObject?: ApplicationFee;
   balanceTransactionObject?: BalanceTransaction;
   disputeObject?: Dispute;
@@ -89,8 +91,6 @@ export type Charge = {
   orderObject?: Order;
   sourceTransferObject?: Transfer;
   transferObject?: Transfer;
-  paymentIntentObject?: PaymentIntent;
-  destinationObject?: Account;
   lastResponse?: StripeResponse;
   rawJsonObject?: JsonObject;
 };

@@ -37,7 +37,7 @@ export class LabConService {
    * @returns Lab OK
    * @throws ApiError
    */
-  public put({
+  public put1({
     courseId,
     lessonSlug,
     version,

@@ -14,7 +14,7 @@ export class LabAttemptConService {
    * @returns LabAttempt OK
    * @throws ApiError
    */
-  public get({
+  public get1({
     labId,
   }: {
     labId: string,

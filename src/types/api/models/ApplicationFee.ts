@@ -25,8 +25,8 @@ export type ApplicationFee = {
   refunded?: boolean;
   refunds?: FeeRefundCollection;
   applicationObject?: Application;
-  balanceTransactionObject?: BalanceTransaction;
   chargeObject?: Charge;
+  balanceTransactionObject?: BalanceTransaction;
   accountObject?: Account;
   originatingTransactionObject?: Charge;
   lastResponse?: StripeResponse;

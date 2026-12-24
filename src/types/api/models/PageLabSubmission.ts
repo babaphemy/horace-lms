@@ -14,7 +14,7 @@ export type PageLabSubmission = {
   sort?: SortObject;
   first?: boolean;
   last?: boolean;
-  numberOfElements?: number;
   pageable?: PageableObject;
+  numberOfElements?: number;
   empty?: boolean;
 };

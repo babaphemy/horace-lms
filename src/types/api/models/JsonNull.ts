@@ -11,6 +11,7 @@ export type JsonNull = {
   asLong?: number;
   asBoolean?: boolean;
   asString?: string;
+  jsonArray?: boolean;
   jsonObject?: boolean;
   jsonPrimitive?: boolean;
   jsonNull?: boolean;
@@ -28,5 +29,4 @@ export type JsonNull = {
   asBigDecimal?: number;
   asBigInteger?: number;
   asShort?: number;
-  jsonArray?: boolean;
 };

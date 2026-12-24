@@ -16,6 +16,7 @@ import type { LessonMaterial } from '../models/LessonMaterial';
 import type { LessonMaterialDTO } from '../models/LessonMaterialDTO';
 import type { PageCourselte } from '../models/PageCourselte';
 import type { PageLessonDto } from '../models/PageLessonDto';
+import type { PracticeScoreRequest } from '../models/PracticeScoreRequest';
 import type { Quiz } from '../models/Quiz';
 import type { QuizDto } from '../models/QuizDto';
 import type { QuizScore } from '../models/QuizScore';
@@ -198,7 +199,7 @@ export class CourseService {
   public recordQuizScore({
     requestBody,
   }: {
-    requestBody: QuizScore,
+    requestBody: PracticeScoreRequest,
   }): CancelablePromise<boolean> {
     return this.httpRequest.request({
       method: 'POST',

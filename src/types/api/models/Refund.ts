@@ -28,10 +28,10 @@ export type Refund = {
   sourceTransferReversal?: string;
   status?: string;
   transferReversal?: string;
-  balanceTransactionObject?: BalanceTransaction;
-  failureBalanceTransactionObject?: BalanceTransaction;
   chargeObject?: Charge;
   paymentIntentObject?: PaymentIntent;
+  balanceTransactionObject?: BalanceTransaction;
+  failureBalanceTransactionObject?: BalanceTransaction;
   sourceTransferReversalObject?: TransferReversal;
   transferReversalObject?: TransferReversal;
   lastResponse?: StripeResponse;

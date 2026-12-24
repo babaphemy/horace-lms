@@ -60,8 +60,8 @@ export type PaymentIntent = {
   transferGroup?: string;
   applicationObject?: Application;
   customerObject?: Customer;
-  onBehalfOfObject?: Account;
   invoiceObject?: Invoice;
+  onBehalfOfObject?: Account;
   paymentMethodObject?: PaymentMethod;
   reviewObject?: Review;
   sourceObject?: PaymentSource;

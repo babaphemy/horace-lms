@@ -482,6 +482,20 @@ export class UserManagementService {
     });
   }
   /**
+   * Get the profile belonging to the authenticated token
+   * @returns Userdto OK
+   * @throws ApiError
+   */
+  public currentUser(): CancelablePromise<Userdto> {
+    return this.httpRequest.request({
+      method: 'GET',
+      url: '/api/v1/user/me',
+      errors: {
+        400: `Bad Request`,
+      },
+    });
+  }
+  /**
    * Check whether an email is registered
    * @returns boolean OK
    * @throws ApiError

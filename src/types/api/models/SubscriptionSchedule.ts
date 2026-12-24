@@ -28,9 +28,9 @@ export type SubscriptionSchedule = {
   status?: string;
   subscription?: string;
   testClock?: string;
+  testClockObject?: TestClock;
   customerObject?: Customer;
   subscriptionObject?: Subscription;
-  testClockObject?: TestClock;
   lastResponse?: StripeResponse;
   rawJsonObject?: JsonObject;
 };

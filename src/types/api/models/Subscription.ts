@@ -59,10 +59,10 @@ export type Subscription = {
   transferData?: TransferData;
   trialEnd?: number;
   trialStart?: number;
-  customerObject?: Customer;
-  defaultPaymentMethodObject?: PaymentMethod;
   defaultSourceObject?: PaymentSource;
   testClockObject?: TestClock;
+  customerObject?: Customer;
+  defaultPaymentMethodObject?: PaymentMethod;
   latestInvoiceObject?: Invoice;
   pendingSetupIntentObject?: SetupIntent;
   scheduleObject?: SubscriptionSchedule;

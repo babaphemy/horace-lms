@@ -11,4 +11,6 @@ export type VerifiedQuizResult = {
   updatedAt?: string;
   attempts?: number;
   lastAttemptAt?: string;
+  revision?: number;
+  gradeOverride?: boolean;
 };

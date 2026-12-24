@@ -14,7 +14,7 @@ export type PageLessonDto = {
   sort?: SortObject;
   first?: boolean;
   last?: boolean;
-  numberOfElements?: number;
   pageable?: PageableObject;
+  numberOfElements?: number;
   empty?: boolean;
 };

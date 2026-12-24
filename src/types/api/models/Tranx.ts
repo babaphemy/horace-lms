@@ -8,6 +8,7 @@ export type Tranx = {
   ref?: string;
   stripeId?: string;
   amount?: number;
+  refundedAmount?: number;
   currency?: string;
   callback?: string;
   type?: string;

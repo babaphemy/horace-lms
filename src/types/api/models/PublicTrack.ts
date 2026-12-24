@@ -2,6 +2,7 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
+import type { Coverage } from './Coverage';
 import type { MentorSummary } from './MentorSummary';
 export type PublicTrack = {
   slug?: string;
@@ -18,4 +19,5 @@ export type PublicTrack = {
   mentors?: Array<MentorSummary>;
   prices?: Record<string, number>;
   planId?: string;
+  examCoverage?: Array<Coverage>;
 };

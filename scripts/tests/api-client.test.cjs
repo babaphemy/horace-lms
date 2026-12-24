@@ -171,3 +171,48 @@ test("schema aliases preserve case-colliding models and their references", async
   assert.ok(original.components.schemas.UsBankAccount)
   assert.deepEqual(caseSafeSchema(original), result)
 })
+
+test("refreshed account and learning-path APIs use the shared authenticated client", async () => {
+  const client = createCampusClient({
+    baseUrl: "http://localhost:5071/api/v1",
+    getToken: () => "current-session-token",
+  })
+  const requests = []
+  await withFetch(
+    async (url, init) => {
+      requests.push(new Request(url, init))
+      return json({})
+    },
+    async () => {
+      await client.learnerAccount.profile()
+      await client.learningPathController.modules({ slug: "cloud/aws" })
+      await client.learningPathController.configure({
+        courseId: "kubernetes",
+        requestBody: { moduleIds: ["linux"], labIds: [], version: 0 },
+      })
+      await client.examCoverageController.get({ slug: "cloud/aws" })
+      await client.learnerAccount.photo1({
+        formData: { file: new Blob(["image"], { type: "image/png" }) },
+      })
+    }
+  )
+  assert.deepEqual(
+    requests.map((request) => [request.method, new URL(request.url).pathname]),
+    [
+      ["GET", "/api/v1/account/profile"],
+      ["GET", "/api/v1/tracks/cloud%2Faws/modules"],
+      ["PUT", "/api/v1/courses/kubernetes/prerequisites"],
+      ["GET", "/api/v1/tracks/cloud%2Faws/exam-mappings"],
+      ["POST", "/api/v1/account/profile/photo"],
+    ]
+  )
+  for (const request of requests) {
+    assert.equal(
+      request.headers.get("Authorization"),
+      "Bearer current-session-token"
+    )
+    assert.equal(request.credentials, "include")
+  }
+  const upload = await requests[4].formData()
+  assert.equal(await upload.get("file").text(), "image")
+})

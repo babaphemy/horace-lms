@@ -24,6 +24,7 @@ export type JsonPrimitive = {
   asBigDecimal?: number;
   asBigInteger?: number;
   asShort?: number;
+  jsonArray?: boolean;
   jsonObject?: boolean;
   jsonPrimitive?: boolean;
   jsonNull?: boolean;
@@ -31,5 +32,4 @@ export type JsonPrimitive = {
   asJsonArray?: JsonArray;
   asJsonPrimitive?: JsonPrimitive;
   asJsonNull?: JsonNull;
-  jsonArray?: boolean;
 };

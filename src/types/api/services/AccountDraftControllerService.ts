@@ -143,7 +143,7 @@ export class AccountDraftControllerService {
    * @returns DraftView OK
    * @throws ApiError
    */
-  public get3({
+  public get4({
     id,
   }: {
     id: string,

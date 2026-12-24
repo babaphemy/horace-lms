@@ -26,10 +26,10 @@ export type Transfer = {
   sourceTransaction?: string;
   sourceType?: string;
   transferGroup?: string;
+  destinationObject?: Account;
+  balanceTransactionObject?: BalanceTransaction;
   destinationPaymentObject?: Charge;
   sourceTransactionObject?: Charge;
-  balanceTransactionObject?: BalanceTransaction;
-  destinationObject?: Account;
   lastResponse?: StripeResponse;
   rawJsonObject?: JsonObject;
 };

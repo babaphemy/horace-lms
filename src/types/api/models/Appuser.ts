@@ -16,10 +16,8 @@ export type Appuser = {
   organizationId?: string;
   email?: string;
   password?: string;
-  token?: string;
   activationTokenExpiresAt?: string;
   legacyActivationAttempts?: number;
-  passwordResetToken?: string;
   passwordResetExpiresAt?: string;
   dp?: string;
   active?: boolean;

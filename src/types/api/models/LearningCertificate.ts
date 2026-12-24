@@ -12,6 +12,7 @@ export type LearningCertificate = {
   trackSlug?: string;
   trackTitle?: string;
   recipientName?: string;
+  anonymised?: boolean;
   status?: string;
   policyVersion?: number;
   policySnapshot?: TrackLearningPolicy;
@@ -20,4 +21,6 @@ export type LearningCertificate = {
   issuedAt?: string;
   approvedBy?: string;
   revision?: number;
+  revokedAt?: string;
+  revokedBy?: string;
 };

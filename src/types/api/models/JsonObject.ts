@@ -12,6 +12,7 @@ export type JsonObject = {
   asLong?: number;
   asBoolean?: boolean;
   asString?: string;
+  jsonArray?: boolean;
   jsonObject?: boolean;
   jsonPrimitive?: boolean;
   jsonNull?: boolean;
@@ -29,5 +30,4 @@ export type JsonObject = {
   asBigDecimal?: number;
   asBigInteger?: number;
   asShort?: number;
-  jsonArray?: boolean;
 };

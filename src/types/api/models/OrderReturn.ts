@@ -17,8 +17,8 @@ export type OrderReturn = {
   object?: string;
   order?: string;
   refund?: string;
-  orderObject?: Order;
   refundObject?: Refund;
+  orderObject?: Order;
   lastResponse?: StripeResponse;
   rawJsonObject?: JsonObject;
 };

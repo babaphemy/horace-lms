@@ -150,7 +150,7 @@ export class QuestionControllerService {
    * @returns MentorshipQuestion OK
    * @throws ApiError
    */
-  public get1({
+  public get2({
     id,
   }: {
     id: string,

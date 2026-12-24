@@ -56,14 +56,14 @@ export type Quote = {
   testClock?: string;
   totalDetails?: TotalDetails;
   transferData?: TransferData;
+  testClockObject?: TestClock;
   customerObject?: Customer;
-  onBehalfOfObject?: Account;
   invoiceObject?: Invoice;
+  onBehalfOfObject?: Account;
   subscriptionObject?: Subscription;
   discountObjects?: Array<Discount>;
   subscriptionScheduleObject?: SubscriptionSchedule;
   defaultTaxRateObjects?: Array<TaxRate>;
-  testClockObject?: TestClock;
   lastResponse?: StripeResponse;
   rawJsonObject?: JsonObject;
 };

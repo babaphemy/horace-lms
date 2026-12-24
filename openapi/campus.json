@@ -30,6 +30,10 @@
       "description": "Online Payment Activation tracking and management APIs"
     },
     {
+      "name": "Learner account",
+      "description": "Private profile, onboarding, data export and deletion"
+    },
+    {
       "name": "Classroom Management",
       "description": "Classroom related operations"
     },
@@ -286,6 +290,94 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/TrackLearningPolicy"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tracks/{slug}/exam-mappings": {
+      "get": {
+        "tags": [
+          "exam-coverage-controller"
+        ],
+        "operationId": "get",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamCoveragePolicy"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "exam-coverage-controller"
+        ],
+        "operationId": "put",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MappingInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamCoveragePolicy"
                 }
               }
             }
@@ -827,7 +919,7 @@
         "tags": [
           "lab-attempt-con"
         ],
-        "operationId": "get",
+        "operationId": "get_1",
         "parameters": [
           {
             "name": "labId",
@@ -962,6 +1054,94 @@
         }
       }
     },
+    "/api/v1/courses/{courseId}/prerequisites": {
+      "get": {
+        "tags": [
+          "learning-path-controller"
+        ],
+        "operationId": "configuration",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModulePrerequisiteConfiguration"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "learning-path-controller"
+        ],
+        "operationId": "configure",
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Prerequisites"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModulePrerequisiteConfiguration"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/courses/{courseId}/lessons/{lessonSlug}/lab/{version}": {
       "get": {
         "tags": [
@@ -1022,7 +1202,7 @@
         "tags": [
           "lab-con"
         ],
-        "operationId": "put",
+        "operationId": "put_1",
         "parameters": [
           {
             "name": "courseId",
@@ -1599,6 +1779,114 @@
                 "schema": {
                   "type": "string",
                   "format": "url"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/account/profile": {
+      "get": {
+        "tags": [
+          "Learner account"
+        ],
+        "operationId": "profile",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Learner account"
+        ],
+        "operationId": "profile_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/account/onboarding": {
+      "put": {
+        "tags": [
+          "Learner account"
+        ],
+        "operationId": "onboarding",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OnboardingInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recommendations"
                 }
               }
             }
@@ -3594,6 +3882,102 @@
         }
       }
     },
+    "/api/v1/exam-catalogs": {
+      "get": {
+        "tags": [
+          "exam-coverage-controller"
+        ],
+        "operationId": "list",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ExamCatalog"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "exam-coverage-controller"
+        ],
+        "operationId": "create_2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExamInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExamCatalog"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/event/create": {
       "post": {
         "tags": [
@@ -3686,7 +4070,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/QuizScore"
+                "$ref": "#/components/schemas/PracticeScoreRequest"
               }
             }
           },
@@ -4553,6 +4937,130 @@
         }
       }
     },
+    "/api/v1/admin/tracks/{slug}/quizzes/{quizId}/learners/{userId}/override": {
+      "post": {
+        "tags": [
+          "admin-learning-controller"
+        ],
+        "operationId": "override",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "quizId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Override"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverrideResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/tracks/{slug}/certificates/{id}/revoke": {
+      "post": {
+        "tags": [
+          "admin-learning-controller"
+        ],
+        "operationId": "revoke",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Revoke"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearningCertificate"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/activity/create": {
       "post": {
         "tags": [
@@ -4618,6 +5126,83 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/ActivatePay"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/account/profile/photo": {
+      "get": {
+        "tags": [
+          "Learner account"
+        ],
+        "operationId": "photo",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Learner account"
+        ],
+        "operationId": "photo_1",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "file"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
                 }
               }
             }
@@ -5013,6 +5598,37 @@
         }
       }
     },
+    "/api/v1/user/me": {
+      "get": {
+        "tags": [
+          "User Management"
+        ],
+        "summary": "Get the profile belonging to the authenticated token",
+        "operationId": "currentUser",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Userdto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/user/exists": {
       "get": {
         "tags": [
@@ -5260,7 +5876,7 @@
           "Career track catalog"
         ],
         "summary": "List published career tracks",
-        "operationId": "list",
+        "operationId": "list_1",
         "parameters": [
           {
             "name": "page",
@@ -5334,6 +5950,46 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/PublicTrack"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tracks/{slug}/recommendations": {
+      "get": {
+        "tags": [
+          "learning-path-controller"
+        ],
+        "operationId": "recommendations",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrackRecommendations"
                 }
               }
             }
@@ -5435,6 +6091,49 @@
                   "type": "object",
                   "additionalProperties": {
                     "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tracks/{slug}/modules": {
+      "get": {
+        "tags": [
+          "learning-path-controller"
+        ],
+        "operationId": "modules",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ModuleState"
                   }
                 }
               }
@@ -5929,7 +6628,7 @@
         "tags": [
           "question-controller"
         ],
-        "operationId": "get_1",
+        "operationId": "get_2",
         "parameters": [
           {
             "name": "id",
@@ -6221,6 +6920,89 @@
             }
           }
         }
+      }
+    },
+    "/api/v1/profiles/{id}": {
+      "get": {
+        "tags": [
+          "Public learner profiles"
+        ],
+        "operationId": "profile_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/profiles/{id}/photo": {
+      "get": {
+        "tags": [
+          "Public learner profiles"
+        ],
+        "operationId": "photo_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": []
       }
     },
     "/api/v1/post/main/{cid}/{type}": {
@@ -9606,7 +10388,7 @@
         "tags": [
           "booking-controller"
         ],
-        "operationId": "get_2",
+        "operationId": "get_3",
         "parameters": [
           {
             "name": "id",
@@ -9664,6 +10446,108 @@
               "text/calendar": {
                 "schema": {
                   "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/audit-events": {
+      "get": {
+        "tags": [
+          "audit-controller"
+        ],
+        "operationId": "list_2",
+        "parameters": [
+          {
+            "name": "action",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ROLE_CHANGED",
+                "LAB_REVIEWED",
+                "GRADE_OVERRIDDEN",
+                "CERTIFICATE_REQUESTED",
+                "CERTIFICATE_ISSUED",
+                "CERTIFICATE_APPROVED",
+                "CERTIFICATE_REVOKED",
+                "REFUND_RECORDED"
+              ]
+            }
+          },
+          {
+            "name": "actorId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "targetId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Events"
                 }
               }
             }
@@ -10434,6 +11318,109 @@
         }
       }
     },
+    "/api/v1/account/recommendations": {
+      "get": {
+        "tags": [
+          "Learner account"
+        ],
+        "operationId": "recommendations_1",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Recommendations"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/account/onboarding/quiz": {
+      "get": {
+        "tags": [
+          "Learner account"
+        ],
+        "operationId": "quiz",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicQuiz"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/account/onboarding/options": {
+      "get": {
+        "tags": [
+          "Learner account"
+        ],
+        "operationId": "options",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/account/migrations": {
       "get": {
         "tags": [
@@ -10461,6 +11448,47 @@
                   "additionalProperties": {
                     "type": "object"
                   }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/account/export": {
+      "get": {
+        "tags": [
+          "Learner account"
+        ],
+        "operationId": "export",
+        "parameters": [
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "json"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StreamingResponseBody"
                 }
               }
             }
@@ -10528,7 +11556,7 @@
         "tags": [
           "account-draft-controller"
         ],
-        "operationId": "get_3",
+        "operationId": "get_4",
         "parameters": [
           {
             "name": "id",
@@ -10835,6 +11863,46 @@
           }
         }
       }
+    },
+    "/api/v1/account": {
+      "delete": {
+        "tags": [
+          "Learner account"
+        ],
+        "operationId": "delete_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deletion"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -10906,6 +11974,10 @@
           "createdOn": {
             "type": "string",
             "format": "date-time"
+          },
+          "lastLogin": {
+            "type": "string",
+            "format": "date"
           },
           "token": {
             "type": "string"
@@ -11120,6 +12192,88 @@
           "competencies",
           "requiredLabIds"
         ]
+      },
+      "ExamObjectiveMapping": {
+        "type": "object",
+        "properties": {
+          "examId": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 0
+          },
+          "objectiveCode": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 0
+          },
+          "courseIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 128,
+              "minLength": 0
+            },
+            "maxItems": 200,
+            "minItems": 0
+          },
+          "labIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 128,
+              "minLength": 0
+            },
+            "maxItems": 100,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "courseIds",
+          "examId",
+          "labIds",
+          "objectiveCode"
+        ]
+      },
+      "MappingInput": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "mappings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExamObjectiveMapping"
+            },
+            "maxItems": 1000,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "mappings"
+        ]
+      },
+      "ExamCoveragePolicy": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "mappings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExamObjectiveMapping"
+            }
+          }
+        }
       },
       "TrackRequest": {
         "type": "object",
@@ -11777,6 +12931,71 @@
           }
         }
       },
+      "Prerequisites": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "moduleIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 128,
+              "minLength": 0
+            },
+            "maxItems": 100,
+            "minItems": 0
+          },
+          "labIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 128,
+              "minLength": 0
+            },
+            "maxItems": 100,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "labIds",
+          "moduleIds"
+        ]
+      },
+      "ModulePrerequisiteConfiguration": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/Rule"
+          }
+        }
+      },
+      "Rule": {
+        "type": "object",
+        "properties": {
+          "courseId": {
+            "type": "string"
+          },
+          "moduleIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "labIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "Check": {
         "type": "object",
         "properties": {
@@ -12223,10 +13442,8 @@
             "type": "string"
           },
           "password": {
-            "type": "string"
-          },
-          "token": {
-            "type": "string"
+            "type": "string",
+            "writeOnly": true
           },
           "activationTokenExpiresAt": {
             "type": "string",
@@ -12235,9 +13452,6 @@
           "legacyActivationAttempts": {
             "type": "integer",
             "format": "int32"
-          },
-          "passwordResetToken": {
-            "type": "string"
           },
           "passwordResetExpiresAt": {
             "type": "string",
@@ -12356,6 +13570,261 @@
           "modifiedOn": {
             "type": "string",
             "format": "date-time"
+          }
+        }
+      },
+      "ProfileInput": {
+        "type": "object",
+        "description": "Names, bio and skills are untrusted plain text. Render as text, never HTML. URL fields are validated separately.",
+        "properties": {
+          "firstname": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "lastname": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "bio": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 0
+          },
+          "githubUrl": {
+            "type": "string",
+            "maxLength": 2048,
+            "minLength": 0
+          },
+          "linkedinUrl": {
+            "type": "string",
+            "maxLength": 2048,
+            "minLength": 0
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 80,
+              "minLength": 0
+            },
+            "maxItems": 30,
+            "minItems": 0
+          },
+          "publicProfile": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "firstname",
+          "skills"
+        ]
+      },
+      "Profile": {
+        "type": "object",
+        "description": "Names, bio and skills are untrusted plain text. Render as text, never HTML. URL fields are validated separately.",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "firstname": {
+            "type": "string"
+          },
+          "lastname": {
+            "type": "string"
+          },
+          "bio": {
+            "type": "string"
+          },
+          "githubUrl": {
+            "type": "string"
+          },
+          "linkedinUrl": {
+            "type": "string"
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "photoUrl": {
+            "type": "string"
+          },
+          "publicProfile": {
+            "type": "boolean"
+          }
+        }
+      },
+      "OnboardingInput": {
+        "type": "object",
+        "properties": {
+          "targetRole": {
+            "type": "string",
+            "enum": [
+              "CLOUD_ENGINEER",
+              "DEVOPS_SRE",
+              "SOC_ANALYST",
+              "PEN_TESTER",
+              "SOFTWARE_DEVELOPER",
+              "PROJECT_MANAGER",
+              "ROBOTICS_ENGINEER",
+              "AI_BUILDER",
+              "GAME_DEVELOPER",
+              "ANIMATOR"
+            ]
+          },
+          "experienceLevel": {
+            "type": "string",
+            "enum": [
+              "BEGINNER",
+              "INTERMEDIATE",
+              "ADVANCED"
+            ]
+          },
+          "weeklyHours": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 80,
+            "minimum": 1
+          },
+          "placement": {
+            "$ref": "#/components/schemas/PlacementInput"
+          }
+        },
+        "required": [
+          "experienceLevel",
+          "targetRole"
+        ]
+      },
+      "PlacementInput": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "answers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        },
+        "required": [
+          "answers",
+          "domain",
+          "version"
+        ]
+      },
+      "Onboarding": {
+        "type": "object",
+        "properties": {
+          "targetRole": {
+            "type": "string",
+            "enum": [
+              "CLOUD_ENGINEER",
+              "DEVOPS_SRE",
+              "SOC_ANALYST",
+              "PEN_TESTER",
+              "SOFTWARE_DEVELOPER",
+              "PROJECT_MANAGER",
+              "ROBOTICS_ENGINEER",
+              "AI_BUILDER",
+              "GAME_DEVELOPER",
+              "ANIMATOR"
+            ]
+          },
+          "domain": {
+            "type": "string"
+          },
+          "experienceLevel": {
+            "type": "string",
+            "enum": [
+              "BEGINNER",
+              "INTERMEDIATE",
+              "ADVANCED"
+            ]
+          },
+          "weeklyHours": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "policyVersion": {
+            "type": "string"
+          },
+          "quizVersion": {
+            "type": "string"
+          },
+          "answers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "placementPercent": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "startingLevel": {
+            "type": "string",
+            "enum": [
+              "BEGINNER",
+              "INTERMEDIATE",
+              "ADVANCED"
+            ]
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Recommendation": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "courseIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "Recommendations": {
+        "type": "object",
+        "properties": {
+          "onboarding": {
+            "$ref": "#/components/schemas/Onboarding"
+          },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Recommendation"
+            }
+          },
+          "status": {
+            "type": "string"
           }
         }
       },
@@ -12689,6 +14158,9 @@
           "user": {
             "$ref": "#/components/schemas/Appuser"
           },
+          "onboarding": {
+            "$ref": "#/components/schemas/Onboarding"
+          },
           "general": {
             "type": "object"
           },
@@ -12757,6 +14229,13 @@
           "lastAttemptAt": {
             "type": "string",
             "format": "date-time"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "gradeOverride": {
+            "type": "boolean"
           }
         }
       },
@@ -12833,6 +14312,9 @@
           "recipientName": {
             "type": "string"
           },
+          "anonymised": {
+            "type": "boolean"
+          },
           "status": {
             "type": "string"
           },
@@ -12860,6 +14342,13 @@
           "revision": {
             "type": "integer",
             "format": "int64"
+          },
+          "revokedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "revokedBy": {
+            "type": "string"
           }
         }
       },
@@ -13721,6 +15210,91 @@
           "trackId"
         ]
       },
+      "ExamInput": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "[A-Za-z0-9_-]{1,64}"
+          },
+          "edition": {
+            "type": "string",
+            "pattern": "[A-Za-z0-9_.-]{1,64}"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 0
+          },
+          "sourceUrl": {
+            "type": "string",
+            "maxLength": 2048,
+            "minLength": 0
+          },
+          "objectives": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExamObjective"
+            },
+            "maxItems": 500,
+            "minItems": 0
+          }
+        },
+        "required": [
+          "code",
+          "edition",
+          "objectives",
+          "sourceUrl",
+          "title"
+        ]
+      },
+      "ExamObjective": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "[A-Za-z0-9_.-]{1,64}"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "code",
+          "title"
+        ]
+      },
+      "ExamCatalog": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "edition": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "sourceUrl": {
+            "type": "string"
+          },
+          "objectives": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExamObjective"
+            }
+          }
+        }
+      },
       "UserNoteDTO": {
         "type": "object",
         "properties": {
@@ -13760,15 +15334,9 @@
           }
         }
       },
-      "QuizScore": {
+      "PracticeScoreRequest": {
         "type": "object",
         "properties": {
-          "id": {
-            "type": "string"
-          },
-          "userId": {
-            "type": "string"
-          },
           "quizId": {
             "type": "string"
           },
@@ -13784,13 +15352,14 @@
             "type": "integer",
             "format": "int64"
           },
-          "createdOn": {
+          "scoreUnit": {
             "type": "string",
-            "format": "date-time"
-          },
-          "modifiedOn": {
-            "type": "string",
-            "format": "date-time"
+            "default": "PERCENT",
+            "description": "Unit of score/maxScore. POINTS requires a positive maxScore. Omitted units retain the existing frontend's percentage contract.",
+            "enum": [
+              "PERCENT",
+              "POINTS"
+            ]
           }
         }
       },
@@ -14465,6 +16034,104 @@
           }
         }
       },
+      "Override": {
+        "type": "object",
+        "properties": {
+          "expectedRevision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "percent": {
+            "type": "integer",
+            "format": "int32",
+            "maximum": 100,
+            "minimum": 0
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      },
+      "CertificateReview": {
+        "type": "object",
+        "properties": {
+          "certificateId": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "OverrideResult": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "quizId": {
+            "type": "string"
+          },
+          "definitionHash": {
+            "type": "string"
+          },
+          "percent": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "attempts": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lastAttemptAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "gradeOverride": {
+            "type": "boolean"
+          },
+          "certificateReview": {
+            "$ref": "#/components/schemas/CertificateReview"
+          }
+        }
+      },
+      "Revoke": {
+        "type": "object",
+        "properties": {
+          "expectedRevision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      },
       "Activity": {
         "type": "object",
         "properties": {
@@ -14737,12 +16404,12 @@
           "last": {
             "type": "boolean"
           },
+          "pageable": {
+            "$ref": "#/components/schemas/PageableObject"
+          },
           "numberOfElements": {
             "type": "integer",
             "format": "int32"
-          },
-          "pageable": {
-            "$ref": "#/components/schemas/PageableObject"
           },
           "empty": {
             "type": "boolean"
@@ -14817,11 +16484,64 @@
           }
         }
       },
+      "Coverage": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "edition": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "sourceUrl": {
+            "type": "string"
+          },
+          "coveredObjectives": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalObjectives": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "objectives": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ObjectiveCoverage"
+            }
+          }
+        }
+      },
       "MentorSummary": {
         "type": "object",
         "properties": {
           "name": {
             "type": "string"
+          }
+        }
+      },
+      "ObjectiveCoverage": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "covered": {
+            "type": "boolean"
+          },
+          "courseCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "labCount": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -14859,12 +16579,12 @@
           "last": {
             "type": "boolean"
           },
+          "pageable": {
+            "$ref": "#/components/schemas/PageableObject"
+          },
           "numberOfElements": {
             "type": "integer",
             "format": "int32"
-          },
-          "pageable": {
-            "$ref": "#/components/schemas/PageableObject"
           },
           "empty": {
             "type": "boolean"
@@ -14933,6 +16653,89 @@
           },
           "planId": {
             "type": "string"
+          },
+          "examCoverage": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Coverage"
+            }
+          }
+        }
+      },
+      "Suggestion": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          }
+        }
+      },
+      "TrackRecommendations": {
+        "type": "object",
+        "properties": {
+          "trackSlug": {
+            "type": "string"
+          },
+          "completed": {
+            "type": "boolean"
+          },
+          "suggestions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Suggestion"
+            }
+          }
+        }
+      },
+      "ModuleState": {
+        "type": "object",
+        "properties": {
+          "courseId": {
+            "type": "string"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Requirement"
+            }
+          }
+        }
+      },
+      "Requirement": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "satisfied": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
           }
         }
       },
@@ -14996,12 +16799,12 @@
           "last": {
             "type": "boolean"
           },
+          "pageable": {
+            "$ref": "#/components/schemas/PageableObject"
+          },
           "numberOfElements": {
             "type": "integer",
             "format": "int32"
-          },
-          "pageable": {
-            "$ref": "#/components/schemas/PageableObject"
           },
           "empty": {
             "type": "boolean"
@@ -15145,6 +16948,10 @@
             "type": "string"
           },
           "amount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "refundedAmount": {
             "type": "integer",
             "format": "int64"
           },
@@ -15567,11 +17374,11 @@
           "applicationObject": {
             "$ref": "#/components/schemas/Application"
           },
-          "balanceTransactionObject": {
-            "$ref": "#/components/schemas/BalanceTransaction"
-          },
           "chargeObject": {
             "$ref": "#/components/schemas/Charge"
+          },
+          "balanceTransactionObject": {
+            "$ref": "#/components/schemas/BalanceTransaction"
           },
           "accountObject": {
             "$ref": "#/components/schemas/Account"
@@ -16307,14 +18114,20 @@
           "customerObject": {
             "$ref": "#/components/schemas/Customer"
           },
-          "onBehalfOfObject": {
-            "$ref": "#/components/schemas/Account"
-          },
           "invoiceObject": {
             "$ref": "#/components/schemas/Invoice"
           },
+          "onBehalfOfObject": {
+            "$ref": "#/components/schemas/Account"
+          },
           "reviewObject": {
             "$ref": "#/components/schemas/Review"
+          },
+          "paymentIntentObject": {
+            "$ref": "#/components/schemas/PaymentIntent"
+          },
+          "destinationObject": {
+            "$ref": "#/components/schemas/Account"
           },
           "applicationFeeObject": {
             "$ref": "#/components/schemas/ApplicationFee"
@@ -16336,12 +18149,6 @@
           },
           "transferObject": {
             "$ref": "#/components/schemas/Transfer"
-          },
-          "paymentIntentObject": {
-            "$ref": "#/components/schemas/PaymentIntent"
-          },
-          "destinationObject": {
-            "$ref": "#/components/schemas/Account"
           },
           "lastResponse": {
             "$ref": "#/components/schemas/StripeResponse"
@@ -18016,6 +19823,12 @@
             "type": "integer",
             "format": "int64"
           },
+          "defaultSourceObject": {
+            "$ref": "#/components/schemas/PaymentSource"
+          },
+          "testClockObject": {
+            "$ref": "#/components/schemas/TestClock"
+          },
           "customerObject": {
             "$ref": "#/components/schemas/Customer"
           },
@@ -18048,12 +19861,6 @@
             "items": {
               "$ref": "#/components/schemas/Discount"
             }
-          },
-          "defaultSourceObject": {
-            "$ref": "#/components/schemas/PaymentSource"
-          },
-          "testClockObject": {
-            "$ref": "#/components/schemas/TestClock"
           },
           "lastResponse": {
             "$ref": "#/components/schemas/StripeResponse"
@@ -18313,6 +20120,9 @@
             "type": "integer",
             "format": "int32"
           },
+          "jsonArray": {
+            "type": "boolean"
+          },
           "jsonObject": {
             "type": "boolean"
           },
@@ -18333,9 +20143,6 @@
           },
           "asJsonNull": {
             "$ref": "#/components/schemas/JsonNull"
-          },
-          "jsonArray": {
-            "type": "boolean"
           }
         }
       },
@@ -18359,6 +20166,9 @@
           },
           "asString": {
             "type": "string"
+          },
+          "jsonArray": {
+            "type": "boolean"
           },
           "jsonObject": {
             "type": "boolean"
@@ -18405,9 +20215,6 @@
           "asShort": {
             "type": "integer",
             "format": "int32"
-          },
-          "jsonArray": {
-            "type": "boolean"
           }
         }
       },
@@ -18435,6 +20242,9 @@
           "asString": {
             "type": "string"
           },
+          "jsonArray": {
+            "type": "boolean"
+          },
           "jsonObject": {
             "type": "boolean"
           },
@@ -18480,9 +20290,6 @@
           "asShort": {
             "type": "integer",
             "format": "int32"
-          },
-          "jsonArray": {
-            "type": "boolean"
           }
         }
       },
@@ -18541,6 +20348,9 @@
             "type": "integer",
             "format": "int32"
           },
+          "jsonArray": {
+            "type": "boolean"
+          },
           "jsonObject": {
             "type": "boolean"
           },
@@ -18561,9 +20371,6 @@
           },
           "asJsonNull": {
             "$ref": "#/components/schemas/JsonNull"
-          },
-          "jsonArray": {
-            "type": "boolean"
           }
         }
       },
@@ -19114,11 +20921,11 @@
           "refund": {
             "type": "string"
           },
-          "orderObject": {
-            "$ref": "#/components/schemas/Order"
-          },
           "refundObject": {
             "$ref": "#/components/schemas/Refund"
+          },
+          "orderObject": {
+            "$ref": "#/components/schemas/Order"
           },
           "lastResponse": {
             "$ref": "#/components/schemas/StripeResponse"
@@ -19430,11 +21237,11 @@
           "customerObject": {
             "$ref": "#/components/schemas/Customer"
           },
-          "onBehalfOfObject": {
-            "$ref": "#/components/schemas/Account"
-          },
           "invoiceObject": {
             "$ref": "#/components/schemas/Invoice"
+          },
+          "onBehalfOfObject": {
+            "$ref": "#/components/schemas/Account"
           },
           "paymentMethodObject": {
             "$ref": "#/components/schemas/PaymentMethod"
@@ -20537,14 +22344,17 @@
           "transferData": {
             "$ref": "#/components/schemas/TransferData"
           },
+          "testClockObject": {
+            "$ref": "#/components/schemas/TestClock"
+          },
           "customerObject": {
             "$ref": "#/components/schemas/Customer"
           },
-          "onBehalfOfObject": {
-            "$ref": "#/components/schemas/Account"
-          },
           "invoiceObject": {
             "$ref": "#/components/schemas/Invoice"
+          },
+          "onBehalfOfObject": {
+            "$ref": "#/components/schemas/Account"
           },
           "subscriptionObject": {
             "$ref": "#/components/schemas/Subscription"
@@ -20563,9 +22373,6 @@
             "items": {
               "$ref": "#/components/schemas/TaxRate"
             }
-          },
-          "testClockObject": {
-            "$ref": "#/components/schemas/TestClock"
           },
           "lastResponse": {
             "$ref": "#/components/schemas/StripeResponse"
@@ -20704,17 +22511,17 @@
           "transferReversal": {
             "type": "string"
           },
-          "balanceTransactionObject": {
-            "$ref": "#/components/schemas/BalanceTransaction"
-          },
-          "failureBalanceTransactionObject": {
-            "$ref": "#/components/schemas/BalanceTransaction"
-          },
           "chargeObject": {
             "$ref": "#/components/schemas/Charge"
           },
           "paymentIntentObject": {
             "$ref": "#/components/schemas/PaymentIntent"
+          },
+          "balanceTransactionObject": {
+            "$ref": "#/components/schemas/BalanceTransaction"
+          },
+          "failureBalanceTransactionObject": {
+            "$ref": "#/components/schemas/BalanceTransaction"
           },
           "sourceTransferReversalObject": {
             "$ref": "#/components/schemas/TransferReversal"
@@ -20951,29 +22758,6 @@
           },
           "paymentIntentObject": {
             "$ref": "#/components/schemas/PaymentIntent"
-          },
-          "lastResponse": {
-            "$ref": "#/components/schemas/StripeResponse"
-          },
-          "rawJsonObject": {
-            "$ref": "#/components/schemas/JsonObject"
-          }
-        }
-      },
-      "Rule": {
-        "type": "object",
-        "properties": {
-          "action": {
-            "type": "string"
-          },
-          "deleted": {
-            "type": "boolean"
-          },
-          "id": {
-            "type": "string"
-          },
-          "predicate": {
-            "type": "string"
           },
           "lastResponse": {
             "$ref": "#/components/schemas/StripeResponse"
@@ -21794,17 +23578,17 @@
             "type": "integer",
             "format": "int64"
           },
-          "customerObject": {
-            "$ref": "#/components/schemas/Customer"
-          },
-          "defaultPaymentMethodObject": {
-            "$ref": "#/components/schemas/PaymentMethod"
-          },
           "defaultSourceObject": {
             "$ref": "#/components/schemas/PaymentSource"
           },
           "testClockObject": {
             "$ref": "#/components/schemas/TestClock"
+          },
+          "customerObject": {
+            "$ref": "#/components/schemas/Customer"
+          },
+          "defaultPaymentMethodObject": {
+            "$ref": "#/components/schemas/PaymentMethod"
           },
           "latestInvoiceObject": {
             "$ref": "#/components/schemas/Invoice"
@@ -22028,14 +23812,14 @@
           "testClock": {
             "type": "string"
           },
+          "testClockObject": {
+            "$ref": "#/components/schemas/TestClock"
+          },
           "customerObject": {
             "$ref": "#/components/schemas/Customer"
           },
           "subscriptionObject": {
             "$ref": "#/components/schemas/Subscription"
-          },
-          "testClockObject": {
-            "$ref": "#/components/schemas/TestClock"
           },
           "lastResponse": {
             "$ref": "#/components/schemas/StripeResponse"
@@ -22494,17 +24278,17 @@
           "transferGroup": {
             "type": "string"
           },
+          "destinationObject": {
+            "$ref": "#/components/schemas/Account"
+          },
+          "balanceTransactionObject": {
+            "$ref": "#/components/schemas/BalanceTransaction"
+          },
           "destinationPaymentObject": {
             "$ref": "#/components/schemas/Charge"
           },
           "sourceTransactionObject": {
             "$ref": "#/components/schemas/Charge"
-          },
-          "balanceTransactionObject": {
-            "$ref": "#/components/schemas/BalanceTransaction"
-          },
-          "destinationObject": {
-            "$ref": "#/components/schemas/Account"
           },
           "lastResponse": {
             "$ref": "#/components/schemas/StripeResponse"
@@ -22911,12 +24695,12 @@
           "last": {
             "type": "boolean"
           },
+          "pageable": {
+            "$ref": "#/components/schemas/PageableObject"
+          },
           "numberOfElements": {
             "type": "integer",
             "format": "int32"
-          },
-          "pageable": {
-            "$ref": "#/components/schemas/PageableObject"
           },
           "empty": {
             "type": "boolean"
@@ -22957,12 +24741,12 @@
           "last": {
             "type": "boolean"
           },
+          "pageable": {
+            "$ref": "#/components/schemas/PageableObject"
+          },
           "numberOfElements": {
             "type": "integer",
             "format": "int32"
-          },
-          "pageable": {
-            "$ref": "#/components/schemas/PageableObject"
           },
           "empty": {
             "type": "boolean"
@@ -23003,12 +24787,12 @@
           "last": {
             "type": "boolean"
           },
+          "pageable": {
+            "$ref": "#/components/schemas/PageableObject"
+          },
           "numberOfElements": {
             "type": "integer",
             "format": "int32"
-          },
-          "pageable": {
-            "$ref": "#/components/schemas/PageableObject"
           },
           "empty": {
             "type": "boolean"
@@ -23049,12 +24833,12 @@
           "last": {
             "type": "boolean"
           },
+          "pageable": {
+            "$ref": "#/components/schemas/PageableObject"
+          },
           "numberOfElements": {
             "type": "integer",
             "format": "int32"
-          },
-          "pageable": {
-            "$ref": "#/components/schemas/PageableObject"
           },
           "empty": {
             "type": "boolean"
@@ -23143,12 +24927,12 @@
           "last": {
             "type": "boolean"
           },
+          "pageable": {
+            "$ref": "#/components/schemas/PageableObject"
+          },
           "numberOfElements": {
             "type": "integer",
             "format": "int32"
-          },
-          "pageable": {
-            "$ref": "#/components/schemas/PageableObject"
           },
           "empty": {
             "type": "boolean"
@@ -23348,6 +25132,69 @@
           }
         }
       },
+      "QuizScore": {
+        "type": "object",
+        "description": "Unverified learner-reported practice telemetry, never a credential result. New records store normalized percentages in percentage and score/maxScore. Submitted raw points, when declared, are stored separately as pointsEarned/pointsPossible.",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "quizId": {
+            "type": "string"
+          },
+          "percentage": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Explicit reported percentage for new practice records; absent for legacy records with unknown units",
+            "readOnly": true
+          },
+          "scoreUnit": {
+            "type": "string",
+            "enum": [
+              "PERCENT",
+              "POINTS"
+            ],
+            "readOnly": true
+          },
+          "pointsEarned": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
+          },
+          "pointsPossible": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
+          },
+          "score": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "maxScore": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "timeTaken": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "createdOn": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "modifiedOn": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "verified": {
+            "type": "boolean",
+            "readOnly": true
+          }
+        }
+      },
       "CourseProgress": {
         "type": "object",
         "properties": {
@@ -23506,12 +25353,12 @@
           "last": {
             "type": "boolean"
           },
+          "pageable": {
+            "$ref": "#/components/schemas/PageableObject"
+          },
           "numberOfElements": {
             "type": "integer",
             "format": "int32"
-          },
-          "pageable": {
-            "$ref": "#/components/schemas/PageableObject"
           },
           "empty": {
             "type": "boolean"
@@ -23552,12 +25399,12 @@
           "last": {
             "type": "boolean"
           },
+          "pageable": {
+            "$ref": "#/components/schemas/PageableObject"
+          },
           "numberOfElements": {
             "type": "integer",
             "format": "int32"
-          },
-          "pageable": {
-            "$ref": "#/components/schemas/PageableObject"
           },
           "empty": {
             "type": "boolean"
@@ -23659,12 +25506,12 @@
           "last": {
             "type": "boolean"
           },
+          "pageable": {
+            "$ref": "#/components/schemas/PageableObject"
+          },
           "numberOfElements": {
             "type": "integer",
             "format": "int32"
-          },
-          "pageable": {
-            "$ref": "#/components/schemas/PageableObject"
           },
           "empty": {
             "type": "boolean"
@@ -23710,6 +25557,72 @@
           }
         }
       },
+      "AuditEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "organizationId": {
+            "type": "string"
+          },
+          "actorId": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "ROLE_CHANGED",
+              "LAB_REVIEWED",
+              "GRADE_OVERRIDDEN",
+              "CERTIFICATE_REQUESTED",
+              "CERTIFICATE_ISSUED",
+              "CERTIFICATE_APPROVED",
+              "CERTIFICATE_REVOKED",
+              "REFUND_RECORDED"
+            ]
+          },
+          "targetType": {
+            "type": "string"
+          },
+          "targetId": {
+            "type": "string"
+          },
+          "before": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            }
+          },
+          "after": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            }
+          },
+          "reason": {
+            "type": "string"
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Events": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditEvent"
+            }
+          },
+          "nextCursor": {
+            "type": "string"
+          }
+        }
+      },
       "PageActivity": {
         "type": "object",
         "properties": {
@@ -23744,15 +25657,82 @@
           "last": {
             "type": "boolean"
           },
+          "pageable": {
+            "$ref": "#/components/schemas/PageableObject"
+          },
           "numberOfElements": {
             "type": "integer",
             "format": "int32"
           },
-          "pageable": {
-            "$ref": "#/components/schemas/PageableObject"
-          },
           "empty": {
             "type": "boolean"
+          }
+        }
+      },
+      "PublicQuestion": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "PublicQuiz": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PublicQuestion"
+            }
+          }
+        }
+      },
+      "StreamingResponseBody": {
+        "type": "object"
+      },
+      "DeleteInput": {
+        "type": "object",
+        "properties": {
+          "confirmation": {
+            "type": "string",
+            "pattern": "DELETE"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 1024,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "confirmation"
+        ]
+      },
+      "Deletion": {
+        "type": "object",
+        "properties": {
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "hardDeleteAfter": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       }

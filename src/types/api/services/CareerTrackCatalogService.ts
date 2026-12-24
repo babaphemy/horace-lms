@@ -127,7 +127,7 @@ export class CareerTrackCatalogService {
    * @returns PagePublicTrack OK
    * @throws ApiError
    */
-  public list({
+  public list1({
     page,
     size = 20,
   }: {

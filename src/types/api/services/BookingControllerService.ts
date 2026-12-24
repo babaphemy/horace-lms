@@ -201,7 +201,7 @@ export class BookingControllerService {
    * @returns MentorshipBooking OK
    * @throws ApiError
    */
-  public get2({
+  public get3({
     id,
   }: {
     id: string,
